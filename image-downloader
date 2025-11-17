@@ -1,0 +1,36 @@
+import requests
+import os
+
+people_input = input("Cat or Dog: ")
+rate = int(input("Write number:"))
+num = 0
+
+if people_input == "Cat":
+    if not os.path.isdir("Cat image"):
+        os.mkdir("Cat image")
+
+    os.chdir("Cat image")
+    while num < rate:
+        num += 1
+        url = "https://loremflickr.com/320/240/cat"
+        request = requests.get(url)
+        with open(f"cat_image{num}.jpg", "wb") as img_file:
+            img_file.write(request.content)
+    os.chdir("..")
+
+elif people_input == "Dog":
+
+    if not os.path.isdir("Dog image"):
+        os.mkdir("Dog image")
+
+    os.chdir("Dog image")
+    while num < rate:
+        num += 1
+        url = "https://loremflickr.com/320/240/dog"
+        request = requests.get(url)
+        with open(f"dog_image{num}.jpg", "wb") as img_file:
+            img_file.write(request.content)
+    os.chdir("..")
+
+else:
+    print("You wrote something wrong!")
